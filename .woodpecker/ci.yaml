@@ -1,0 +1,21 @@
+# Equivalente a .github/workflows/ci.yaml (matootie/github-docker -> plugin-docker-buildx).
+# Secrets necessarios: ghcr_user, ghcr_token (PAT com write:packages).
+when:
+  - event: [push, manual]
+    branch: main
+
+steps:
+  - name: publish
+    image: woodpeckerci/plugin-docker-buildx
+    settings:
+      registry: ghcr.io
+      repo: ghcr.io/apollodaniel/shrt_link_backend
+      dockerfile: Dockerfile
+      context: .
+      tags:
+        - ${CI_COMMIT_SHA}
+        - latest
+      username:
+        from_secret: ghcr_user
+      password:
+        from_secret: ghcr_token
